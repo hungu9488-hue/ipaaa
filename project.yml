@@ -1,0 +1,71 @@
+name: LabKit
+options:
+  bundleIdPrefix: com.tanhung
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGN_IDENTITY: ""
+
+targets:
+  LabKit:
+    type: application
+    platform: iOS
+    sources:
+      - path: LabKit
+      - path: LabKitResources
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tanhung.labkit
+        PRODUCT_NAME: LabKit
+        MARKETING_VERSION: "2.0"
+        CURRENT_PROJECT_VERSION: "3"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+        SWIFT_STRICT_CONCURRENCY: minimal
+    info:
+      path: LabKit/Info.plist
+      properties:
+        CFBundleDisplayName: LabKit
+        CFBundleShortVersionString: "2.0"
+        CFBundleVersion: "3"
+        CFBundleIconName: AppIcon
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIUserInterfaceStyle: Dark
+        UIRequiresFullScreen: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSMicrophoneUsageDescription: LabKit records sound for the oscilloscope, spectrum, sound level and clap timer.
+        NSLocationWhenInUseUsageDescription: LabKit shows your speed, altitude and travelled distance in the GPS log.
+        NSMotionUsageDescription: LabKit reads the motion sensors for the pendulum, compass and magnetometer tools.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+
+schemes:
+  LabKit:
+    build:
+      targets:
+        LabKit: all
+    run:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
