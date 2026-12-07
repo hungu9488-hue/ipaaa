@@ -284,22 +284,20 @@ struct Sparkline: View {
         GeometryReader { geo in
             let minV = values.min() ?? 0
             let maxV = values.max() ?? 1
-            let span = max(0.001, maxV - minV)
-            var path = Path()
-            if values.count > 1 {
-                for (i, v) in values.enumerated() {
-                    let x = geo.size.width * CGFloat(i) / CGFloat(values.count - 1)
-                    let y = geo.size.height * (1 - CGFloat((v - minV) / span))
-                    if i == 0 {
-                        path.move(to: CGPoint(x: x, y: y))
-                    } else {
-                        path.addLine(to: CGPoint(x: x, y: y))
-                    }
-                }
-            }
+            let span = max(0.0001, maxV - minV)
+
             ZStack {
                 RoundedRectangle(cornerRadius: 10).fill(Theme.bg)
-                path.stroke(tint, lineWidth: 1.8)
+                if values.count > 1 {
+                    Path { path in
+                        for (i, v) in values.enumerated() {
+                            let x = geo.size.width * CGFloat(i) / CGFloat(values.count - 1)
+                            let y = geo.size.height * (1 - CGFloat((v - minV) / span))
+                            i == 0 ? path.move(to: CGPoint(x: x, y: y)) : path.addLine(to: CGPoint(x: x, y: y))
+                        }
+                    }
+                    .stroke(tint, lineWidth: 1.8)
+                }
             }
         }
     }
